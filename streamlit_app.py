@@ -2,7 +2,7 @@
 import os
 
 # Detectar si estamos en Streamlit Cloud
-if 'STREAMLIT_SHARING' in os.environ or 'streamlit.io' in os.environ.get('HOSTNAME', ''):
+if 'STREAMLIT_SHARING' in os.environ or 'streamlit.io' in os.environ.get('HOSTNAME', '') or not os.path.exists('config.py'):
     # Usar versión optimizada para Streamlit Cloud
     exec(open('streamlit_cloud_app.py').read())
 else:
